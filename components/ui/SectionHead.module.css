@@ -1,0 +1,17 @@
+.head {
+  margin-bottom: 56px;
+}
+
+.center {
+  margin-inline: auto;
+  text-align: center;
+  max-width: 660px;
+}
+
+.title {
+  margin-bottom: 16px;
+}
+
+.desc {
+  font-size: 16px;
+}

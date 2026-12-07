@@ -1,0 +1,34 @@
+.card,
+.detail {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--navy);
+}
+
+.card {
+  aspect-ratio: 16 / 9;
+  margin: -28px -28px 22px;
+  width: calc(100% + 56px);
+}
+
+.card img,
+.detail img {
+  object-fit: cover;
+}
+
+.detail {
+  aspect-ratio: 16 / 8;
+  margin: 0 0 30px;
+}
+
+@media (max-width: 560px) {
+  .card {
+    margin: -22px -22px 18px;
+    width: calc(100% + 44px);
+  }
+
+  .detail {
+    aspect-ratio: 4 / 3;
+  }
+}

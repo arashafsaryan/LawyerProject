@@ -1,0 +1,196 @@
+.hero {
+  position: relative;
+  background: linear-gradient(
+    155deg,
+    #101d31 0%,
+    var(--navy) 64%,
+    #070e18 100%
+  );
+  color: var(--ivory);
+  max-width: 1250px;
+  margin: auto;
+  margin-top: 140px;
+  border-radius: 20px;
+  padding: 36px 0 36px;
+  overflow-x: clip;
+  border-bottom: 1px solid rgba(198, 163, 107, 0.28);
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.gridMesh {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(198, 163, 107, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(198, 163, 107, 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.6), transparent 95%);
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.6),
+    transparent 95%
+  );
+}
+
+.goldGlow {
+  position: absolute;
+  top: -60px;
+  inset-inline-end: 8%;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(198, 163, 107, 0.14) 0%,
+    transparent 70%
+  );
+}
+
+.topRule {
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  height: 2px;
+  z-index: 3;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(198, 163, 107, 0.28) 32%,
+    rgba(228, 198, 146, 0.85) 50%,
+    rgba(198, 163, 107, 0.28) 68%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background-color: rgba(198, 163, 107, 0.12);
+  border: 1px solid rgba(223, 192, 140, 0.34);
+  color: var(--gold-bright);
+  font-size: 11.5px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.mainRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 4px;
+}
+
+.headingGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 700px;
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  color: var(--ivory);
+  font-size: clamp(26px, 3.2vw, 38px);
+  font-weight: 800;
+  line-height: 1.3;
+  text-wrap: pretty;
+}
+
+.desc {
+  margin: 0;
+  color: rgba(247, 244, 238, 0.76);
+  font-size: 14px;
+  line-height: 1.85;
+  max-width: 600px;
+}
+
+.sidePlaque {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border-radius: 14px;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(198, 163, 107, 0.28);
+  color: rgba(247, 244, 238, 0.86);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.sidePlaque svg {
+  color: var(--gold-bright);
+  flex-shrink: 0;
+}
+
+/* Tablet Layout */
+@media (max-width: 900px) {
+  .hero {
+    padding: 94px 0 30px;
+  }
+
+  .mainRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .title {
+    font-size: clamp(24px, 3.5vw, 34px);
+  }
+}
+
+/* Mobile Layout */
+@media (max-width: 640px) {
+  .hero {
+    padding: 30px 0 26px;
+    margin:100px 10px 20px 10px
+  }
+
+  .inner {
+    gap: 14px;
+  }
+
+  .title {
+    font-size: 22px;
+  }
+
+  .desc {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .sidePlaque {
+    padding: 7px 12px;
+    font-size: 11.5px;
+  }
+}

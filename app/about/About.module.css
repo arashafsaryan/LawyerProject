@@ -1,0 +1,592 @@
+.bioSection {
+  position: relative;
+  overflow-x: clip;
+}
+
+.revealFull {
+  height: 100%;
+}
+
+/* 1. Editorial Bio & Portrait */
+.editorial {
+  display: grid;
+  grid-template-columns: minmax(0, 410px) minmax(0, 1fr);
+  gap: 44px 56px;
+  align-items: center;
+}
+
+.portraitCol {
+  min-width: 0;
+  width: 100%;
+}
+
+.portraitStage {
+  position: relative;
+  width: 100%;
+  max-width: 410px;
+  height: clamp(430px, 40vw, 500px);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.archFrame {
+  position: absolute;
+  inset: 26px 16px 44px;
+  border-radius: 200px 200px 26px 26px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.85) 0%,
+    rgba(236, 230, 218, 0.65) 100%
+  );
+  border: 1px solid rgba(198, 163, 107, 0.38);
+  box-shadow: 0 22px 46px -24px rgba(12, 22, 36, 0.24);
+  z-index: 1;
+}
+
+.portraitGlow {
+  position: absolute;
+  inset: 14% 12% 20%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(198, 163, 107, 0.16) 0%,
+    transparent 72%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.portraitFrame {
+  position: relative;
+  width: 100%;
+  height: calc(100% - 26px);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.portraitImg {
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.portraitPlaque {
+  position: relative;
+  z-index: 4;
+  align-self: center;
+  margin-top: -12px;
+  padding: 10px 22px;
+  border-radius: 16px;
+  background: linear-gradient(155deg, #122035 0%, var(--navy) 100%);
+  border: 1px solid rgba(223, 192, 140, 0.44);
+  box-shadow: 0 14px 28px -12px rgba(12, 22, 36, 0.38);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2px;
+}
+
+.portraitPlaque strong {
+  color: var(--ivory);
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.portraitPlaque span {
+  color: var(--gold-bright);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.copyCol {
+  min-width: 0;
+}
+
+.copy {
+  max-width: 660px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.copyTop {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.badgeLine {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #96753d;
+}
+
+.copy h2 {
+  margin: 0;
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.35;
+}
+
+.leadPara {
+  margin: 0;
+  color: var(--slate);
+  font-size: 15px;
+  line-height: 1.95;
+}
+
+.subPara {
+  margin: 0;
+  color: var(--gray);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.highlights {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.highlightItem {
+  padding: 14px 16px;
+  border-radius: 16px;
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 20px -16px rgba(12, 22, 36, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.highlightItem strong {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.highlightItem span {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gray);
+  line-height: 1.6;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.actions :global(.btnOutline) {
+  color: var(--navy);
+  border-color: rgba(12, 22, 36, 0.24);
+  background-color: var(--white);
+}
+
+.actions :global(.btnOutline:hover) {
+  border-color: var(--gold);
+  background-color: rgba(198, 163, 107, 0.12);
+}
+
+/* 2. Pillars Section */
+.pillarsSection {
+  position: relative;
+  background-color: var(--ivory);
+  border-top: 1px solid rgba(198, 163, 107, 0.16);
+  border-bottom: 1px solid rgba(198, 163, 107, 0.16);
+  overflow-x: clip;
+}
+
+.pillarsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.pillarCard {
+  position: relative;
+  height: 100%;
+  padding: 24px 20px 22px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, var(--white) 0%, #fcfbf8 100%);
+  border: 1px solid var(--border);
+  box-shadow: 0 12px 28px -22px rgba(12, 22, 36, 0.24);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition:
+    transform var(--ease) 0.24s,
+    border-color var(--ease) 0.24s,
+    box-shadow var(--ease) 0.24s;
+}
+
+.pillarCard:hover {
+  transform: translateY(-4px);
+  border-color: rgba(198, 163, 107, 0.52);
+  box-shadow: 0 20px 38px -22px rgba(12, 22, 36, 0.32);
+}
+
+.pillarTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.iconBox {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background-color: var(--gold-dim);
+  border: 1px solid var(--line);
+  color: #96753d;
+}
+
+.pillarNum {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--navy);
+  padding: 3px 9px;
+  border-radius: 999px;
+  background-color: rgba(198, 163, 107, 0.15);
+  border: 1px solid rgba(198, 163, 107, 0.28);
+}
+
+.pillarTitle {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.6;
+}
+
+.pillarDesc {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--slate);
+  line-height: 1.9;
+}
+
+/* 3. Practice Areas Section */
+.areasSection {
+  position: relative;
+  overflow-x: clip;
+}
+
+.areasGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.areaCard {
+  position: relative;
+  height: 100%;
+  padding: 22px 22px 20px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, var(--white) 0%, #fcfbf8 100%);
+  border: 1px solid var(--border);
+  box-shadow: 0 12px 28px -22px rgba(12, 22, 36, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition:
+    transform var(--ease) 0.24s,
+    border-color var(--ease) 0.24s,
+    box-shadow var(--ease) 0.24s;
+}
+
+.areaCard:hover {
+  transform: translateY(-4px);
+  border-color: rgba(198, 163, 107, 0.55);
+  box-shadow: 0 20px 40px -22px rgba(12, 22, 36, 0.32);
+}
+
+.areaHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.areaIndex {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #96753d;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background-color: var(--gold-dim);
+  border: 1px solid var(--line);
+}
+
+.areaArrow {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background-color: var(--ivory);
+  border: 1px solid var(--border);
+  color: var(--navy);
+  transition:
+    background-color var(--ease) 0.2s,
+    color var(--ease) 0.2s,
+    transform var(--ease) 0.2s;
+}
+
+.areaCard:hover .areaArrow {
+  background-color: var(--navy);
+  border-color: rgba(223, 192, 140, 0.45);
+  color: var(--gold-bright);
+  transform: translateX(-3px);
+}
+
+.areaTitle {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.65;
+}
+
+.areaSummary {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--slate);
+  line-height: 1.85;
+  flex-grow: 1;
+}
+
+.areaLinkText {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #96753d;
+  padding-top: 6px;
+  border-top: 1px solid rgba(12, 22, 36, 0.07);
+}
+
+/* 4. Library & Closing CTA */
+.librarySection {
+  position: relative;
+  background-color: var(--ivory);
+  border-top: 1px solid rgba(198, 163, 107, 0.16);
+  overflow-x: clip;
+}
+
+.office {
+  position: relative;
+  aspect-ratio: 16 / 7;
+  min-height: 280px;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid rgba(198, 163, 107, 0.34);
+  background-color: var(--navy);
+  box-shadow: 0 22px 48px -24px rgba(7, 14, 24, 0.45);
+}
+
+.officeBadge {
+  position: absolute;
+  top: 16px;
+  inset-inline-start: 16px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background-color: rgba(11, 20, 34, 0.88);
+  border: 1px solid rgba(223, 192, 140, 0.38);
+  color: var(--gold-bright);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.officeImg {
+  object-fit: cover;
+}
+
+.officeCaption {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 2;
+  padding: 48px 24px 20px;
+  color: var(--ivory);
+  background: linear-gradient(transparent, rgba(7, 14, 24, 0.88));
+}
+
+.officeCaption strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 800;
+  margin-bottom: 3px;
+}
+
+.officeCaption span {
+  display: block;
+  font-size: 13px;
+  color: rgba(247, 244, 238, 0.78);
+}
+
+.ctaBanner {
+  margin-top: 28px;
+  padding: 26px 30px;
+  border-radius: 22px;
+  background: linear-gradient(
+    155deg,
+    #111f35 0%,
+    var(--navy) 70%,
+    #070e18 100%
+  );
+  border: 1px solid rgba(198, 163, 107, 0.38);
+  box-shadow: 0 20px 44px -22px rgba(7, 14, 24, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.ctaContent {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 620px;
+}
+
+.ctaEyebrow {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--gold-bright);
+}
+
+.ctaContent h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--ivory);
+  line-height: 1.5;
+}
+
+.ctaContent p {
+  margin: 0;
+  font-size: 13.5px;
+  color: rgba(247, 244, 238, 0.76);
+  line-height: 1.85;
+}
+
+.ctaActions {
+  flex-shrink: 0;
+}
+
+/* Tablet Layout */
+@media (max-width: 1060px) {
+  .editorial {
+    grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+    gap: 32px 36px;
+  }
+
+  .portraitStage {
+    max-width: 340px;
+    height: 410px;
+  }
+
+  .pillarsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .areasGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile Layout */
+@media (max-width: 760px) {
+  .editorial {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .portraitStage {
+    max-width: 330px;
+    height: 390px;
+  }
+
+  .copy {
+    align-items: center;
+    text-align: center;
+  }
+
+  .copyTop {
+    justify-content: center;
+  }
+
+  .highlights {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .actions {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .pillarsGrid,
+  .areasGrid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .office {
+    aspect-ratio: 4 / 3;
+    min-height: 240px;
+    border-radius: 18px;
+  }
+
+  .officeCaption {
+    padding: 36px 16px 16px;
+  }
+
+  .officeCaption strong {
+    font-size: 14.5px;
+  }
+
+  .ctaBanner {
+    margin-top: 20px;
+    padding: 22px 18px;
+    border-radius: 18px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ctaActions :global(.btn) {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .actions {
+    flex-direction: column;
+  }
+
+  .actions :global(.btn) {
+    width: 100%;
+  }
+}

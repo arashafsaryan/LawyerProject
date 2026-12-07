@@ -1,0 +1,222 @@
+.section {
+  position: relative;
+  background-color: transparent;
+  overflow-x: clip;
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  max-width: 860px;
+  margin-inline: auto;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 24px;
+}
+
+.marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.stepNum {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: linear-gradient(155deg, #132238 0%, var(--navy) 100%);
+  color: var(--gold-bright);
+  font-weight: 800;
+  font-size: 14.5px;
+  border: 1.5px solid rgba(223, 192, 140, 0.48);
+  box-shadow: 0 12px 24px -10px rgba(7, 14, 24, 0.45);
+  flex-shrink: 0;
+}
+
+.line {
+  flex-grow: 1;
+  width: 2px;
+  background: linear-gradient(
+    180deg,
+    rgba(198, 163, 107, 0.65),
+    rgba(198, 163, 107, 0.16)
+  );
+  border-radius: 999px;
+  min-height: 28px;
+}
+
+.card {
+  position: relative;
+  background: linear-gradient(180deg, var(--white) 0%, #fcfbf8 100%);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 22px 26px;
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 12px 28px -22px rgba(12, 22, 36, 0.25);
+  transition:
+    transform var(--ease) 0.25s,
+    box-shadow var(--ease) 0.25s,
+    border-color var(--ease) 0.25s;
+}
+
+.step:last-child .card {
+  margin-bottom: 0;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(198, 163, 107, 0.55);
+  box-shadow: 0 18px 36px -20px rgba(12, 22, 36, 0.32);
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background-color: var(--gold-dim);
+  border: 1px solid var(--line);
+  color: #9e7d44;
+  flex-shrink: 0;
+  transition:
+    background-color var(--ease) 0.22s,
+    color var(--ease) 0.22s,
+    border-color var(--ease) 0.22s;
+}
+
+.card:hover .icon {
+  background-color: var(--navy);
+  border-color: rgba(223, 192, 140, 0.45);
+  color: var(--gold-bright);
+}
+
+.cardTitleWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.stageTag {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #9e7d44;
+}
+
+.title {
+  font-size: 17.5px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.desc {
+  color: var(--slate);
+  font-size: 14px;
+  line-height: 1.9;
+  padding-inline-start: 60px;
+}
+
+/* Closing Action Strip */
+.closingBox {
+  max-width: 860px;
+  margin: 32px auto 0;
+  padding: 18px 24px;
+  border-radius: 18px;
+  background-color: var(--white);
+  border: 1px solid rgba(198, 163, 107, 0.36);
+  box-shadow: 0 14px 32px -22px rgba(12, 22, 36, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.closingText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.closingBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #96753d;
+}
+
+.closingText p {
+  font-size: 13.5px;
+  color: var(--slate);
+  line-height: 1.75;
+}
+
+/* Tablet & Mobile Responsive */
+@media (max-width: 640px) {
+  .step {
+    grid-template-columns: 46px minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .stepNum {
+    width: 44px;
+    height: 44px;
+    font-size: 13px;
+  }
+
+  .card {
+    padding: 18px 18px 16px;
+    border-radius: 16px;
+    margin-bottom: 14px;
+  }
+
+  .cardHead {
+    gap: 11px;
+  }
+
+  .icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+  }
+
+  .title {
+    font-size: 16px;
+  }
+
+  .desc {
+    padding-inline-start: 0;
+    font-size: 13.5px;
+    line-height: 1.85;
+  }
+
+  .closingBox {
+    margin-top: 24px;
+    padding: 16px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .closingBox :global(.btn) {
+    width: 100%;
+  }
+}

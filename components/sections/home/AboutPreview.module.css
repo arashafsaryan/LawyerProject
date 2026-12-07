@@ -1,0 +1,266 @@
+.section {
+  position: relative;
+  overflow: hidden;
+}
+
+.bgAccent {
+  position: absolute;
+  inset-inline-start: -120px;
+  top: 12%;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(198, 163, 107, 0.09) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 56px;
+  align-items: center;
+}
+
+.artCol {
+  width: 100%;
+}
+
+.frameOuter {
+  padding: 10px;
+  border-radius: 30px;
+  background: linear-gradient(
+    145deg,
+    rgba(198, 163, 107, 0.24),
+    rgba(12, 22, 36, 0.04)
+  );
+  border: 1px solid rgba(198, 163, 107, 0.28);
+}
+
+.frame {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(198, 163, 107, 0.32);
+  box-shadow: var(--shadow-card);
+  background-color: var(--navy);
+}
+
+.officeImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 4.45;
+  object-fit: cover;
+}
+
+.imageScrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(7, 14, 24, 0.18) 0%,
+    transparent 45%,
+    rgba(7, 14, 24, 0.86) 100%
+  );
+  pointer-events: none;
+}
+
+.experience {
+  position: absolute;
+  top: 18px;
+  inset-inline-start: 18px;
+  z-index: 2;
+  background: linear-gradient(160deg, #132238 0%, var(--navy) 100%);
+  color: var(--ivory);
+  border-radius: 18px;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  border: 1px solid rgba(223, 192, 140, 0.42);
+  box-shadow: 0 18px 38px -14px rgba(0, 0, 0, 0.55);
+}
+
+.expBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gold-bright);
+}
+
+.expNum {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--gold-bright);
+}
+
+.expLabel {
+  font-size: 11.5px;
+  color: rgba(247, 244, 238, 0.78);
+}
+
+.frameCaption {
+  position: absolute;
+  bottom: 16px;
+  inset-inline: 16px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  background: rgba(11, 20, 34, 0.88);
+  border: 1px solid rgba(198, 163, 107, 0.28);
+  color: var(--ivory);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.frameCaption svg {
+  color: var(--gold-bright);
+  flex-shrink: 0;
+}
+
+.contentCol {
+  min-width: 0;
+}
+
+.points {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.pointItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 14px;
+  border-radius: 14px;
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 20px -16px rgba(12, 22, 36, 0.25);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--charcoal);
+  line-height: 1.6;
+  transition:
+    transform var(--ease) 0.22s,
+    border-color var(--ease) 0.22s,
+    box-shadow var(--ease) 0.22s;
+}
+
+.pointItem:hover {
+  transform: translateY(-2px);
+  border-color: rgba(198, 163, 107, 0.55);
+  box-shadow: 0 12px 26px -16px rgba(12, 22, 36, 0.32);
+}
+
+.pointIndex {
+  font-size: 11px;
+  font-weight: 800;
+  color: #9e7d44;
+  background-color: var(--gold-dim);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 3px 7px;
+  flex-shrink: 0;
+}
+
+.pointIcon {
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.footerRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.trustNote {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--slate);
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    gap: 36px;
+  }
+
+  .points {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 920px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .artCol {
+    max-width: 430px;
+    margin-inline: auto;
+  }
+
+  .points {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .frameOuter {
+    padding: 7px;
+    border-radius: 24px;
+  }
+
+  .experience {
+    top: 12px;
+    inset-inline-start: 12px;
+    padding: 11px 14px;
+    border-radius: 15px;
+  }
+
+  .expNum {
+    font-size: 23px;
+  }
+
+  .frameCaption {
+    bottom: 12px;
+    inset-inline: 12px;
+    font-size: 12px;
+    padding: 10px 12px;
+  }
+
+  .points {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .footerRow {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .footerRow :global(.btn) {
+    width: 100%;
+  }
+}
